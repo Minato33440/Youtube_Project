@@ -1,0 +1,87 @@
+{
+  "checked_at_utc": "2026-10-15T05:26:47.931520+00:00",
+  "scope": "Saved CMO3 structural comparison and neutral-parent affine reconstruction. GUI checks are reported separately. No runtime, XY-corner or Z-compound acceptance.",
+  "all_static_checks_pass": true,
+  "checks": {
+    "backup_matches_initial_sha256": true,
+    "all_original_ids_retained": true,
+    "only_neck_x_parent_added": true,
+    "all_parameter_definitions_preserved": true,
+    "all_mesh_topology_preserved": true,
+    "all_images_and_placement_preserved": true,
+    "only_expected_original_objects_changed": true,
+    "other_rig_data_preserved_including_iris_expression_z_and_hair_linkages": true,
+    "physics_and_atlas_count_preserved": true,
+    "exactly_five_x_bound_objects": true,
+    "all_x_keys_minus30_zero_plus30": true,
+    "neck_parent_hierarchy": true,
+    "Face_Warp_existing_y_bindings_preserved": true,
+    "Face_Warp_all_y_forms_exact_at_x_zero": true,
+    "Hair_Y_Follow_existing_y_bindings_preserved": true,
+    "Hair_Y_Follow_all_y_forms_exact_at_x_zero": true,
+    "ear_L_existing_y_bindings_preserved": true,
+    "ear_L_all_y_forms_exact_at_x_zero": true,
+    "ear_R_existing_y_bindings_preserved": true,
+    "ear_R_all_y_forms_exact_at_x_zero": true,
+    "neck_neutral_parent_is_affine": true,
+    "neck-clavicle_all_original_forms_reconstruct_within_1e_5": true,
+    "neck-clavicle_original_keys_and_nonposition_attributes_preserved": true,
+    "neck_shadow_all_original_forms_reconstruct_within_1e_5": true,
+    "neck_shadow_original_keys_and_nonposition_attributes_preserved": true,
+    "all_key_grids_complete_unique_and_resolved": true,
+    "files_unchanged_during_read": true
+  },
+  "changes": {
+    "ear_R": [
+      "bindings",
+      "forms",
+      "grid"
+    ],
+    "ear_L": [
+      "bindings",
+      "forms",
+      "grid"
+    ],
+    "neck-clavicle": [
+      "parent",
+      "forms"
+    ],
+    "neck_shadow": [
+      "parent",
+      "forms"
+    ],
+    "Face_Warp": [
+      "bindings",
+      "forms",
+      "grid"
+    ],
+    "Hair_Y_Follow": [
+      "bindings",
+      "forms",
+      "grid"
+    ]
+  },
+  "coordinate_errors": {
+    "neutral_parent_affine_error": 2.2380952735545634e-07,
+    "neck-clavicle": 5.095496087292872e-07,
+    "neck_shadow": 5.654835542046044e-07
+  },
+  "grid_errors": [],
+  "counts": {
+    "meshes": 53,
+    "deformers": 31,
+    "parameters": 28
+  },
+  "files": {
+    "before": {
+      "path": "C:\\Python\\REX_AI\\Youtube_Project\\Live2D\\model-ren-asagiri\\model\\base_motion\\head_x_implementation_20261015\\Ren_base10_before_x.cmo3",
+      "bytes": 9216421,
+      "sha256": "c9a6f11a77f720c7749419ea9cb991fe7651dc4e52d86fac4164f4033d7ff109"
+    },
+    "after": {
+      "path": "C:\\Python\\REX_AI\\Youtube_Project\\Live2D\\model-ren-asagiri\\model\\base_motion\\Ren_base10.cmo3",
+      "bytes": 9223293,
+      "sha256": "a9b4020907390afecf9815a6b75e52a457c8b176afd4c358c1084ccd2ec62a42"
+    }
+  }
+}

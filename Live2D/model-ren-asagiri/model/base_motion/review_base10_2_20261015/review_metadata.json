@@ -1,0 +1,187 @@
+{
+  "path": "C:\\Python\\REX_AI\\Youtube_Project\\Live2D\\model-ren-asagiri\\model\\base_motion\\Ren_base10(2).cmo3",
+  "bytes": 9235405,
+  "sha256": "25bd2a4a69a262aeae6ed522e5d38fb36ddfe7a25b0f75c2e0a645e21450e564",
+  "modified_utc": "2026-10-15T17:40:14.09622+09:00",
+  "changes_from_base10": {
+    "hair_front_C": [
+      "visible"
+    ],
+    "hair_side_L": [
+      "visible"
+    ],
+    "hair_side_R": [
+      "visible"
+    ],
+    "ear_R": [
+      "parent",
+      "forms"
+    ],
+    "ear_L": [
+      "parent",
+      "forms"
+    ],
+    "Face_Warp": [
+      "forms"
+    ],
+    "Hair_Base_Warp": [
+      "forms"
+    ],
+    "Right_Eye": [
+      "forms"
+    ],
+    "Left_Eye": [
+      "forms"
+    ],
+    "Jaw_Open": [
+      "forms"
+    ],
+    "Brow_L_X": [
+      "bindings",
+      "forms",
+      "grid"
+    ],
+    "Brow_R_Y": [
+      "forms"
+    ],
+    "Brow_R_X": [
+      "bindings",
+      "forms",
+      "grid"
+    ],
+    "Iris_L_X": [
+      "bindings",
+      "forms",
+      "grid"
+    ],
+    "Iris_R_X": [
+      "bindings",
+      "forms",
+      "grid"
+    ],
+    "Mouth_Y_Follow": [
+      "bindings",
+      "forms",
+      "grid"
+    ],
+    "Hair_Y_Follow": [
+      "forms"
+    ],
+    "hair_back_2": [
+      "bindings",
+      "forms",
+      "grid"
+    ]
+  },
+  "removed": [
+    "hair_back",
+    "Sideway_45 degrees_Right",
+    "Sideway_45 degrees_Left"
+  ],
+  "added": [
+    "Ear_L",
+    "Ear_L"
+  ],
+  "counts": {
+    "meshes": 50,
+    "deformers": 33,
+    "parameters": 28
+  },
+  "bindings": {
+    "Face_Warp": [
+      {
+        "parameter": "ParamAngleY",
+        "keys": [
+          -30.0,
+          0.0,
+          30.0
+        ]
+      },
+      {
+        "parameter": "ParamAngleX",
+        "keys": [
+          -30.0,
+          0.0,
+          30.0
+        ]
+      }
+    ],
+    "Right_Eye": [
+      {
+        "parameter": "ParamEyeROpen",
+        "keys": [
+          0.0,
+          0.15,
+          0.25,
+          0.5,
+          0.75,
+          1.0
+        ]
+      },
+      {
+        "parameter": "ParamEyeRSmile",
+        "keys": [
+          0.0,
+          0.25,
+          0.5,
+          0.75,
+          1.0
+        ]
+      }
+    ],
+    "Left_Eye": [
+      {
+        "parameter": "ParamEyeLOpen",
+        "keys": [
+          0.0,
+          0.15,
+          0.25,
+          0.5,
+          0.75,
+          1.0
+        ]
+      },
+      {
+        "parameter": "ParamEyeLSmile",
+        "keys": [
+          0.0,
+          0.25,
+          0.5,
+          0.75,
+          1.0
+        ]
+      }
+    ],
+    "Hair_Y_Follow": [
+      {
+        "parameter": "ParamAngleY",
+        "keys": [
+          -30.0,
+          0.0,
+          30.0
+        ]
+      },
+      {
+        "parameter": "ParamAngleX",
+        "keys": [
+          -30.0,
+          0.0,
+          30.0
+        ]
+      }
+    ],
+    "Neck_X_Follow": [
+      {
+        "parameter": "ParamAngleX",
+        "keys": [
+          -30.0,
+          0.0,
+          30.0
+        ]
+      }
+    ]
+  },
+  "review_complete": true,
+  "saved_model_unchanged": true,
+  "review_report": "REVIEW.md"
+}

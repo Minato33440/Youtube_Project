@@ -1,0 +1,125 @@
+{
+  "checked_at_utc": "2026-10-25T03:35:57.775608+00:00",
+  "scope": "Internal CAFF reader, local form coordinates and rig structure; separate from visual and runtime acceptance.",
+  "checks": {
+    "protected_backup_hash": true,
+    "original_base10_2_hash_unchanged": true,
+    "parameter_definitions_unchanged": true,
+    "object_set_unchanged": true,
+    "metadata_bindings_images_clips_and_parents_unchanged": true,
+    "mesh_topology_unchanged": true,
+    "physics_atlas_count_and_layered_sources_unchanged": true,
+    "y_targets_exact": true,
+    "complete_unique_resolved_key_grids": true,
+    "all_non_y_rig_forms_unchanged": true,
+    "all_y_zero_and_minus30_forms_exactly_preserved": true,
+    "new_plus30_equals_old20_within_1e_4": true,
+    "y_form_non_position_attributes_unchanged": true,
+    "files_stable_during_read": true
+  },
+  "all_static_checks_pass": true,
+  "y_zero_and_minus30_forms_checked": 76,
+  "target_details": {
+    "hair_front_C": {
+      "upper_forms_checked": 1,
+      "max_local_coordinate_error": 7.333333340575621e-08,
+      "attribute_differences": []
+    },
+    "ear_R": {
+      "upper_forms_checked": 3,
+      "max_local_coordinate_error": 7.33333332947339e-08,
+      "attribute_differences": []
+    },
+    "ear_L": {
+      "upper_forms_checked": 3,
+      "max_local_coordinate_error": 6.666666663157628e-08,
+      "attribute_differences": []
+    },
+    "hair_back_2": {
+      "upper_forms_checked": 3,
+      "max_local_coordinate_error": 0.0,
+      "attribute_differences": []
+    },
+    "neck_shadow": {
+      "upper_forms_checked": 1,
+      "max_local_coordinate_error": 5.6666666581328684e-08,
+      "attribute_differences": []
+    },
+    "Face_Warp": {
+      "upper_forms_checked": 3,
+      "max_local_coordinate_error": 7.33333332947339e-08,
+      "attribute_differences": []
+    },
+    "Hair_ahoge_wrap": {
+      "upper_forms_checked": 3,
+      "max_local_coordinate_error": 3.9999999978945766e-08,
+      "attribute_differences": []
+    },
+    "Jaw_Open": {
+      "upper_forms_checked": 3,
+      "max_local_coordinate_error": 1.3333333326315255e-07,
+      "attribute_differences": []
+    },
+    "Hair_Side_L_Sway": {
+      "upper_forms_checked": 3,
+      "max_local_coordinate_error": 1.0000000005838672e-07,
+      "attribute_differences": []
+    },
+    "Hair_Side_R_Sway": {
+      "upper_forms_checked": 3,
+      "max_local_coordinate_error": 6.666666674259858e-08,
+      "attribute_differences": []
+    },
+    "Mouth_Y_Follow": {
+      "upper_forms_checked": 3,
+      "max_local_coordinate_error": 1.0000000005838672e-07,
+      "attribute_differences": []
+    },
+    "Hair_Y_Follow": {
+      "upper_forms_checked": 3,
+      "max_local_coordinate_error": 1.3333333326315255e-07,
+      "attribute_differences": []
+    },
+    "Hair_Front_L": {
+      "upper_forms_checked": 1,
+      "max_local_coordinate_error": 6.666666674259858e-08,
+      "attribute_differences": []
+    },
+    "Hari_Front_R": {
+      "upper_forms_checked": 1,
+      "max_local_coordinate_error": 3.333333337129929e-08,
+      "attribute_differences": []
+    },
+    "Neck-Clavicle": {
+      "upper_forms_checked": 1,
+      "max_local_coordinate_error": 0.0,
+      "attribute_differences": []
+    },
+    "Hair_Base_Warp": {
+      "upper_forms_checked": 3,
+      "max_local_coordinate_error": 9.999999994736442e-08,
+      "attribute_differences": []
+    }
+  },
+  "grid_errors": [],
+  "preservation_errors": [],
+  "non_y_errors": [],
+  "remap_errors": [],
+  "counts": {
+    "meshes": 50,
+    "deformers": 33,
+    "parameters": 28
+  },
+  "files": {
+    "before": {
+      "path": "C:\\Python\\REX_AI\\Youtube_Project\\Live2D\\model-ren-asagiri\\model\\base_motion\\head_y_limit_20261025\\Ren_base11_before_y_limit.cmo3",
+      "bytes": 9241444,
+      "sha256": "20fd58e484695a6e6520aaa9b807d650d4eabc36602d53e0a7177fab511f3fb4"
+    },
+    "after": {
+      "path": "C:\\Python\\REX_AI\\Youtube_Project\\Live2D\\model-ren-asagiri\\model\\base_motion\\Ren_base11.cmo3",
+      "bytes": 9245589,
+      "sha256": "8d7e83082f3ec282f3bd105ee7325d3dada6fd8d4cb3f9fc0c4bdd0754053455"
+    }
+  }
+}

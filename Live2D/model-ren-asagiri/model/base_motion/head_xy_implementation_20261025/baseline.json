@@ -1,0 +1,14 @@
+{
+  "Ren_base10(2).cmo3": {
+    "bytes": 9241444,
+    "sha256": "de2edf7189c226699677de1c3698a8e27fbab0d4bd335272eb78c550d57a10d4"
+  },
+  "Ren_base11.cmo3": {
+    "bytes": 9245589,
+    "sha256": "80ff6c722b4e417ce315a98b3ea906b556e37142385924473b36ed0e0bf12ba3"
+  },
+  "Ren_base12.cmo3": {
+    "bytes": 10221544,
+    "sha256": "902c71dbd9fae6217123461da87ba372166a707d424f3abe6fe1542ee268d335"
+  }
+}

@@ -1,0 +1,414 @@
+{
+  "checked_at_utc": "2026-10-25T04:09:54.643003+00:00",
+  "scope": "Internal read-only CAFF comparison, not an SDK or runtime acceptance test.",
+  "checks": {
+    "originals_and_backup_hashes_preserved": true,
+    "all_object_identities_preserved": true,
+    "parameters_preserved": true,
+    "metadata_bindings_parents_images_clips_preserved": true,
+    "mesh_topology_preserved": true,
+    "physics_atlases_and_sources_preserved": true,
+    "six_xy_targets": true,
+    "complete_unique_resolved_grids": true,
+    "key_combinations_preserved": true,
+    "only_xy_corner_forms_changed": true,
+    "all_six_targets_generated_at_four_corners": true,
+    "manual_changes_only_four_face_warp_corners": true,
+    "corner_non_position_attributes_preserved": true,
+    "files_stable_during_read": true
+  },
+  "all_static_checks_pass": true,
+  "preserved_form_combinations": 639,
+  "changed_forms": [
+    {
+      "type": "CArtMeshSource",
+      "id": "ear_R",
+      "name": "ear_R",
+      "keys": {
+        "ParamAngleX": -30.0,
+        "ParamAngleY": -30.0
+      },
+      "fields": [
+        "positions_sha256",
+        "positions_bbox"
+      ]
+    },
+    {
+      "type": "CArtMeshSource",
+      "id": "ear_R",
+      "name": "ear_R",
+      "keys": {
+        "ParamAngleX": -30.0,
+        "ParamAngleY": 30.0
+      },
+      "fields": [
+        "positions_sha256",
+        "positions_bbox"
+      ]
+    },
+    {
+      "type": "CArtMeshSource",
+      "id": "ear_R",
+      "name": "ear_R",
+      "keys": {
+        "ParamAngleX": 30.0,
+        "ParamAngleY": -30.0
+      },
+      "fields": [
+        "positions_sha256",
+        "positions_bbox"
+      ]
+    },
+    {
+      "type": "CArtMeshSource",
+      "id": "ear_R",
+      "name": "ear_R",
+      "keys": {
+        "ParamAngleX": 30.0,
+        "ParamAngleY": 30.0
+      },
+      "fields": [
+        "positions_sha256",
+        "positions_bbox"
+      ]
+    },
+    {
+      "type": "CArtMeshSource",
+      "id": "ear_L",
+      "name": "ear_L",
+      "keys": {
+        "ParamAngleX": -30.0,
+        "ParamAngleY": -30.0
+      },
+      "fields": [
+        "positions_sha256",
+        "positions_bbox"
+      ]
+    },
+    {
+      "type": "CArtMeshSource",
+      "id": "ear_L",
+      "name": "ear_L",
+      "keys": {
+        "ParamAngleX": -30.0,
+        "ParamAngleY": 30.0
+      },
+      "fields": [
+        "positions_sha256",
+        "positions_bbox"
+      ]
+    },
+    {
+      "type": "CArtMeshSource",
+      "id": "ear_L",
+      "name": "ear_L",
+      "keys": {
+        "ParamAngleX": 30.0,
+        "ParamAngleY": -30.0
+      },
+      "fields": [
+        "positions_sha256",
+        "positions_bbox"
+      ]
+    },
+    {
+      "type": "CArtMeshSource",
+      "id": "ear_L",
+      "name": "ear_L",
+      "keys": {
+        "ParamAngleX": 30.0,
+        "ParamAngleY": 30.0
+      },
+      "fields": [
+        "positions_sha256",
+        "positions_bbox"
+      ]
+    },
+    {
+      "type": "CWarpDeformerSource",
+      "id": "Warp",
+      "name": "Face_Warp",
+      "keys": {
+        "ParamAngleX": -30.0,
+        "ParamAngleY": -30.0
+      },
+      "fields": [
+        "positions_sha256",
+        "positions_bbox"
+      ]
+    },
+    {
+      "type": "CWarpDeformerSource",
+      "id": "Warp",
+      "name": "Face_Warp",
+      "keys": {
+        "ParamAngleX": -30.0,
+        "ParamAngleY": 30.0
+      },
+      "fields": [
+        "positions_sha256",
+        "positions_bbox"
+      ]
+    },
+    {
+      "type": "CWarpDeformerSource",
+      "id": "Warp",
+      "name": "Face_Warp",
+      "keys": {
+        "ParamAngleX": 30.0,
+        "ParamAngleY": -30.0
+      },
+      "fields": [
+        "positions_sha256",
+        "positions_bbox"
+      ]
+    },
+    {
+      "type": "CWarpDeformerSource",
+      "id": "Warp",
+      "name": "Face_Warp",
+      "keys": {
+        "ParamAngleX": 30.0,
+        "ParamAngleY": 30.0
+      },
+      "fields": [
+        "positions_sha256",
+        "positions_bbox"
+      ]
+    },
+    {
+      "type": "CWarpDeformerSource",
+      "id": "Warp24",
+      "name": "Mouth_Y_Follow",
+      "keys": {
+        "ParamAngleX": -30.0,
+        "ParamAngleY": -30.0
+      },
+      "fields": [
+        "positions_sha256",
+        "positions_bbox"
+      ]
+    },
+    {
+      "type": "CWarpDeformerSource",
+      "id": "Warp24",
+      "name": "Mouth_Y_Follow",
+      "keys": {
+        "ParamAngleX": -30.0,
+        "ParamAngleY": 30.0
+      },
+      "fields": [
+        "positions_sha256",
+        "positions_bbox"
+      ]
+    },
+    {
+      "type": "CWarpDeformerSource",
+      "id": "Warp24",
+      "name": "Mouth_Y_Follow",
+      "keys": {
+        "ParamAngleX": 30.0,
+        "ParamAngleY": -30.0
+      },
+      "fields": [
+        "positions_sha256",
+        "positions_bbox"
+      ]
+    },
+    {
+      "type": "CWarpDeformerSource",
+      "id": "Warp24",
+      "name": "Mouth_Y_Follow",
+      "keys": {
+        "ParamAngleX": 30.0,
+        "ParamAngleY": 30.0
+      },
+      "fields": [
+        "positions_sha256",
+        "positions_bbox"
+      ]
+    },
+    {
+      "type": "CWarpDeformerSource",
+      "id": "Warp25",
+      "name": "Hair_Y_Follow",
+      "keys": {
+        "ParamAngleX": -30.0,
+        "ParamAngleY": -30.0
+      },
+      "fields": [
+        "positions_sha256",
+        "positions_bbox"
+      ]
+    },
+    {
+      "type": "CWarpDeformerSource",
+      "id": "Warp25",
+      "name": "Hair_Y_Follow",
+      "keys": {
+        "ParamAngleX": -30.0,
+        "ParamAngleY": 30.0
+      },
+      "fields": [
+        "positions_sha256",
+        "positions_bbox"
+      ]
+    },
+    {
+      "type": "CWarpDeformerSource",
+      "id": "Warp25",
+      "name": "Hair_Y_Follow",
+      "keys": {
+        "ParamAngleX": 30.0,
+        "ParamAngleY": -30.0
+      },
+      "fields": [
+        "positions_sha256",
+        "positions_bbox"
+      ]
+    },
+    {
+      "type": "CWarpDeformerSource",
+      "id": "Warp25",
+      "name": "Hair_Y_Follow",
+      "keys": {
+        "ParamAngleX": 30.0,
+        "ParamAngleY": 30.0
+      },
+      "fields": [
+        "positions_sha256",
+        "positions_bbox"
+      ]
+    },
+    {
+      "type": "CWarpDeformerSource",
+      "id": "Warp28",
+      "name": "hair_back_2",
+      "keys": {
+        "ParamAngleX": -30.0,
+        "ParamAngleY": -30.0
+      },
+      "fields": [
+        "positions_sha256",
+        "positions_bbox"
+      ]
+    },
+    {
+      "type": "CWarpDeformerSource",
+      "id": "Warp28",
+      "name": "hair_back_2",
+      "keys": {
+        "ParamAngleX": -30.0,
+        "ParamAngleY": 30.0
+      },
+      "fields": [
+        "positions_sha256",
+        "positions_bbox"
+      ]
+    },
+    {
+      "type": "CWarpDeformerSource",
+      "id": "Warp28",
+      "name": "hair_back_2",
+      "keys": {
+        "ParamAngleX": 30.0,
+        "ParamAngleY": -30.0
+      },
+      "fields": [
+        "positions_sha256",
+        "positions_bbox"
+      ]
+    },
+    {
+      "type": "CWarpDeformerSource",
+      "id": "Warp28",
+      "name": "hair_back_2",
+      "keys": {
+        "ParamAngleX": 30.0,
+        "ParamAngleY": 30.0
+      },
+      "fields": [
+        "positions_sha256",
+        "positions_bbox"
+      ]
+    }
+  ],
+  "manual_changes": [
+    {
+      "type": "CWarpDeformerSource",
+      "id": "Warp",
+      "name": "Face_Warp",
+      "keys": {
+        "ParamAngleX": -30.0,
+        "ParamAngleY": -30.0
+      },
+      "fields": [
+        "positions_sha256",
+        "positions_bbox"
+      ]
+    },
+    {
+      "type": "CWarpDeformerSource",
+      "id": "Warp",
+      "name": "Face_Warp",
+      "keys": {
+        "ParamAngleX": -30.0,
+        "ParamAngleY": 30.0
+      },
+      "fields": [
+        "positions_sha256",
+        "positions_bbox"
+      ]
+    },
+    {
+      "type": "CWarpDeformerSource",
+      "id": "Warp",
+      "name": "Face_Warp",
+      "keys": {
+        "ParamAngleX": 30.0,
+        "ParamAngleY": -30.0
+      },
+      "fields": [
+        "positions_sha256",
+        "positions_bbox"
+      ]
+    },
+    {
+      "type": "CWarpDeformerSource",
+      "id": "Warp",
+      "name": "Face_Warp",
+      "keys": {
+        "ParamAngleX": 30.0,
+        "ParamAngleY": 30.0
+      },
+      "fields": [
+        "positions_sha256",
+        "positions_bbox"
+      ]
+    }
+  ],
+  "grid_errors": [],
+  "key_errors": [],
+  "counts": {
+    "meshes": 51,
+    "deformers": 33,
+    "parameters": 28
+  },
+  "files": {
+    "before": {
+      "path": "C:\\Python\\REX_AI\\Youtube_Project\\Live2D\\model-ren-asagiri\\model\\base_motion\\head_xy_implementation_20261025\\Ren_base12_before_xy.cmo3",
+      "bytes": 10221544,
+      "sha256": "902c71dbd9fae6217123461da87ba372166a707d424f3abe6fe1542ee268d335"
+    },
+    "generated": {
+      "path": "C:\\Python\\REX_AI\\Youtube_Project\\Live2D\\model-ren-asagiri\\model\\base_motion\\head_xy_implementation_20261025\\Ren_base12_xy_autogenerated.cmo3",
+      "bytes": 10224354,
+      "sha256": "ea7da8046b323a708693f35fd5d7f7f3cb684f120c039e87cb60fb34e2e3f70b"
+    },
+    "after": {
+      "path": "C:\\Python\\REX_AI\\Youtube_Project\\Live2D\\model-ren-asagiri\\model\\base_motion\\Ren_base12.cmo3",
+      "bytes": 10224355,
+      "sha256": "832789e9275478a8f414f242117cbdf8133b80b994a069fc9b0f8d41e2e7cfd4"
+    }
+  }
+}
