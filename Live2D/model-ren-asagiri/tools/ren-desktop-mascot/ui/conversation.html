@@ -1,0 +1,303 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; media-src 'self' blob:">
+  <title>朝霧レン AIアバター会話</title>
+  <link rel="stylesheet" href="conversation.css">
+  <script defer src="dist/conversation.js"></script>
+</head>
+<body>
+  <main>
+    <header class="app-header">
+      <div>
+        <p class="character">朝霧レン</p>
+        <h1>AIアバター会話</h1>
+      </div>
+      <button type="button" id="choose-model" class="secondary" hidden>モデルを開く</button>
+    </header>
+
+    <div id="model-bar" class="model-bar" hidden>
+      <span class="model-state"><span id="model-dot" class="dot"></span><span id="model-name">モデルを読み込み中</span></span>
+      <label class="check"><input id="show-avatar" type="checkbox" checked> レンを表示</label>
+    </div>
+    <p id="model-error" class="help" hidden></p>
+    <p id="external-viewer" class="help viewer-note" hidden>どちらの音声でも、VTube Studio・nizima LIVEでモデルを表示し、口パクできます。</p>
+
+    <nav class="tabs" role="tablist" aria-label="使い方">
+      <button type="button" id="listen-tab" role="tab" aria-selected="true" aria-controls="listen-panel">声の比較</button>
+      <button type="button" id="talk-tab" role="tab" aria-selected="false" aria-controls="talk-panel" tabindex="-1">マイク会話</button>
+    </nav>
+
+    <div class="history-toolbar">
+      <div class="history-actions">
+        <select id="history-quick" aria-label="会話スレッド" disabled><option>スレッドを選ぶ</option></select>
+        <button id="history-folder" type="button" class="secondary" title="選択中のスレッドフォルダーを開く" aria-label="選択中のスレッドフォルダーを開く" disabled>📂</button>
+        <button id="history-summarize" type="button" class="secondary" disabled>要約を更新</button>
+      </div>
+      <div class="history-flags">
+        <label class="check"><input id="history-record" type="checkbox" disabled> 履歴を保存</label>
+        <label class="check history-auto"><input id="history-auto" type="checkbox" disabled> 会話終了時に自動要約（API利用）</label>
+      </div>
+      <p id="history-indicator" class="help"><strong id="history-current">保存先未設定</strong><span id="history-count"></span></p>
+      <p id="history-memory" class="help" role="status">記憶の設定を確認中…</p>
+      <p id="history-research-note" class="help" role="status"></p>
+      <p id="history-status" class="help" role="status"></p>
+    </div>
+    <details id="history-panel">
+      <summary>AI-Agent機能 <span>保存先・スレッド・記憶の設定</span></summary>
+      <div class="settings-content history-settings">
+        <div id="history-storage">
+          <div class="setting-row">
+            <strong class="field-title">会話履歴の保存先</strong>
+            <button id="history-choose" type="button" class="secondary">フォルダーを選ぶ</button>
+            <button id="history-root-folder" type="button" class="secondary">📂 保存先を開く</button>
+          </div>
+          <p id="history-root" class="help">保存先未設定</p>
+          <p class="help">空の保存先には「日常会話」を作成します。音声ファイルは保存しません。</p>
+          <p id="history-location-status" class="help" role="status"></p>
+        </div>
+        <div class="setting-row">
+          <input id="history-title" type="text" maxlength="65" placeholder="新しいスレッド名" aria-label="新しいスレッド名">
+          <button id="history-create" type="button" class="secondary">新規スレッド</button>
+        </div>
+        <div class="setting-row">
+          <select id="history-list" aria-label="保存済みスレッド"></select>
+          <button id="history-close" type="button" class="text-button">閉じる</button>
+        </div>
+          <div id="history-detail" hidden>
+            <div class="setting-row">
+              <button id="history-file" type="button" class="secondary">履歴ファイルを開く</button>
+            </div>
+            <p class="field-title">GPTの要約</p>
+            <p id="history-summary" class="history-summary">要約はまだありません。</p>
+            <label class="field-title" for="history-memo">ユーザーのメモ</label>
+            <textarea id="history-memo" rows="3" maxlength="4000"></textarea>
+            <button id="history-save-memo" type="button" class="secondary">メモを保存</button>
+          </div>
+        <p class="help">履歴の保存中は、両音声方式で要約・メモ・直近4往復をOpenAIに送ります。長い場合は抜粋します。要約には別途API利用料がかかります。</p>
+        <div class="setting-row">
+          <label class="check"><input type="checkbox" id="history-research" disabled> 会話履歴を自動検索する</label>
+        </div>
+        <p class="help" id="history-search-help">必要に応じて、選択中のスレッドの過去の会話を参照します。</p>
+        <details id="manual-search">
+          <summary>手動キーワード検索</summary>
+        <div class="setting-row">
+          <input id="history-query" type="text" maxlength="80" placeholder="選択中のスレッドを検索" aria-label="履歴の検索語">
+          <button id="history-search" type="button" class="secondary">PC内で検索</button>
+        </div>
+        <div id="history-results" hidden>
+          <p class="help">新しい順に最大3件。内容を確認してから、次の会話で使うか選んでください。</p>
+          <p id="history-excerpt" class="history-summary"></p>
+          <button id="history-use" type="button">次の会話でAIに送る</button>
+          <button id="history-discard" type="button" class="secondary">取り消す</button>
+        </div>
+        </details>
+        <details id="history-persona">
+          <summary>人格とユーザープロフィール</summary>
+          <div class="settings-content history-settings">
+            <label for="history-agent">レンの人格（Agent.md）</label>
+            <textarea id="history-agent" rows="6" maxlength="4000"></textarea>
+            <label for="history-profile">プロフィール（User_Profile.md）</label>
+            <textarea id="history-profile" rows="4" maxlength="2000"></textarea>
+            <label class="check history-auto"><input id="history-send" type="checkbox"> プロフィールをOpenAIに送信する</label>
+            <p class="help">人格はマイク会話に使用します。プロフィール送信は初期設定でオフです。変更は保存後、次の会話から反映されます。</p>
+            <div class="setting-row">
+              <button id="history-save-agent" type="button">設定を保存</button>
+              <button id="history-reload-agent" type="button" class="secondary">再読み込み</button>
+            </div>
+            <p id="history-agent-status" class="help" role="status"></p>
+          </div>
+        </details>
+      </div>
+    </details>
+
+    <section id="listen-panel" role="tabpanel" aria-labelledby="listen-tab">
+      <label class="field-title" for="script">聞き比べるセリフ</label>
+      <textarea id="script" rows="3" maxlength="240">やあ、はじめまして。僕は朝霧レン。君のデスクトップの隅っこにいてもいいかな？</textarea>
+      <div class="voice-cards">
+        <article class="voice-card aivis">
+          <h2>AivisSpeech</h2>
+          <p class="voice-name">にせ（ノーマル） · 音高 ＋0.08</p>
+          <output id="sample-aivis" class="metric" aria-label="AivisSpeechの再生開始まで">—</output>
+          <button type="button" id="play-aivis">AivisSpeechを試聴</button>
+        </article>
+        <article class="voice-card live">
+          <h2>GPT-Live</h2>
+          <label class="sr-only" for="live-voice">GPT-Liveの音声</label>
+          <select id="live-voice">
+            <option value="shida">Shida · 日本語</option>
+            <option value="marin">Marin</option>
+            <option value="cedar">Cedar</option>
+            <option id="custom-voice-option" value="custom" disabled>カスタム音声</option>
+          </select>
+          <output id="sample-live" class="metric" aria-label="GPT-Liveの再生開始まで">—</output>
+          <button type="button" id="play-live">GPT-Liveを試聴</button>
+        </article>
+      </div>
+      <p class="help">ボタンを押してから音声が出るまでを表示します。GPT-Liveの試聴は毎回の接続時間を含みます。</p>
+      <div id="preview-caption" class="caption" hidden>
+        <strong>GPT-Liveの字幕</strong>
+        <p id="preview-text"></p>
+        <p id="preview-match" class="help"></p>
+      </div>
+    </section>
+
+    <section id="talk-panel" role="tabpanel" aria-labelledby="talk-tab" hidden>
+      <fieldset>
+        <legend class="field-title">会話に使う音声</legend>
+        <div class="provider-options">
+          <label class="provider aivis">
+            <input type="radio" name="provider" value="aivis" checked>
+            <span><strong>AivisSpeech</strong><small>文字起こしと読み上げ</small></span>
+          </label>
+          <label class="provider live">
+            <input type="radio" name="provider" value="live">
+            <span><strong>GPT-Live</strong><small id="talk-live-voice">Shida · 日本語</small></span>
+          </label>
+        </div>
+      </fieldset>
+      <div class="talk-box">
+        <label class="mode-setting">会話モード
+          <select id="talk-mode">
+            <option value="single">ワンショット</option>
+            <option value="continuous">連続対話</option>
+          </select>
+        </label>
+        <div class="talk-state" id="talk-state" data-phase="idle">待機中</div>
+        <button id="cancel-search" class="cancel-search" type="button" hidden>履歴を検索中　× キャンセル</button>
+        <div class="talk-control">
+          <button type="button" id="talk">マイクで話す</button>
+          <label class="check"><input id="auto-end" type="checkbox"> 無音で発話を終了</label>
+          <label id="silence-setting" class="silence-setting" hidden> 無音の秒数
+            <input id="silence-seconds" type="number" min="0.8" max="3" step="0.1" value="1.5" inputmode="decimal"> 秒
+          </label>
+          <label id="idle-setting" class="silence-setting" hidden> 発話なしで終了
+            <input id="idle-seconds" type="number" min="5" max="300" step="1" value="60" inputmode="numeric"> 秒
+          </label>
+          <label class="silence-setting">発話上限
+            <input id="talk-seconds" type="number" min="20" max="120" step="1" value="60" inputmode="numeric"> 秒
+          </label>
+        </div>
+        <p id="talk-hint" class="help">一言話してから「発話を終了」を押します。</p>
+        <div class="talk-meters">
+          <div class="talk-meter talk-input">
+            <label for="talk-input-level">マイク入力</label>
+            <meter id="talk-input-level" min="0" max="1" value="0" aria-describedby="input-route"></meter>
+            <span id="input-route" class="help"></span>
+          </div>
+          <div class="talk-meter talk-output">
+            <label for="talk-output-level">レンの音声出力</label>
+            <meter id="talk-output-level" min="0" max="1" value="0" aria-describedby="output-route"></meter>
+            <span id="output-route" class="help"></span>
+          </div>
+        </div>
+        <div id="talk-activity"></div>
+      </div>
+      <div class="turn-transcript">
+        <div><span>あなた</span><p id="user-transcript">—</p></div>
+        <div><span>レン</span><p id="ren-transcript">—</p></div>
+      </div>
+      <details class="measurements-box">
+        <summary>返事までの時間</summary>
+        <div class="settings-content">
+      <dl class="measurements">
+        <div>
+          <dt>AivisSpeech</dt>
+          <dd id="talk-aivis">—</dd>
+          <dd id="summary-aivis" class="help">計測なし</dd>
+        </div>
+        <div>
+          <dt>GPT-Live</dt>
+          <dd id="talk-live">—</dd>
+          <dd id="summary-live" class="help">計測なし</dd>
+        </div>
+      </dl>
+          <p class="help">最後の発話を検出してから返事が聞こえるまでの目安です。自動終了の待ち時間も反映されます。</p>
+          <button type="button" id="clear-metrics" class="text-button">記録を消す</button>
+        </div>
+      </details>
+    </section>
+
+    <div id="listen-activity"><div class="activity" id="activity-bar" data-phase="idle">
+      <p id="activity" role="status">試聴する音声を選んでください。</p>
+      <button type="button" id="stop" class="secondary" disabled>停止</button>
+    </div></div>
+
+    <details id="settings">
+      <summary>接続と音声の設定 <span id="key-status">APIキー未設定</span></summary>
+      <div class="settings-content">
+        <label class="field-title" for="api-key">OpenAI APIキー</label>
+        <div class="setting-row">
+          <input id="api-key" type="password" autocomplete="off" spellcheck="false" placeholder="この起動中だけ使用">
+          <button type="button" id="set-key" class="secondary">接続に使う</button>
+          <button type="button" id="clear-key" class="text-button">解除</button>
+        </div>
+        <p class="help">GPT-Liveとマイク会話にはOpenAI APIの利用料がかかります。会話のマイク音声はOpenAIに送信し、AivisSpeechの試聴はPC内で処理します。</p>
+        <div class="custom-voice-settings">
+          <label class="field-title" for="custom-voice-id">GPT-Liveのカスタム音声ID</label>
+          <div class="setting-row">
+            <input id="custom-voice-id" type="text" maxlength="128" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="voice_…" aria-describedby="custom-voice-help">
+            <button type="button" id="save-custom-voice" class="secondary">保存して使う</button>
+            <button type="button" id="clear-custom-voice" class="text-button" disabled>解除</button>
+          </div>
+          <p id="custom-voice-help" class="help" role="status">OpenAIで保存した声をGPT-Liveの試聴とマイク会話に使えます。</p>
+        </div>
+        <div class="devices">
+          <label>話しかけるマイク
+            <select id="mic"><option value="">Windowsの既定</option></select>
+          </label>
+          <label>レンの声の再生先
+            <select id="output"><option value="">Windowsの既定</option></select>
+          </label>
+        </div>
+        <div class="device-actions">
+          <button type="button" id="scan-devices" class="text-button">音声機器を取得</button>
+          <button type="button" id="check-mic" class="secondary">マイクを確認</button>
+          <button type="button" id="check-output" class="secondary">テスト音を鳴らす</button>
+        </div>
+        <div class="mic-meter" id="mic-meter" hidden>
+          <meter id="mic-level" min="0" max="1" value="0" aria-label="マイクの入力レベル"></meter>
+          <span class="help" id="mic-check-feedback">マイクに話しかけてください。</span>
+        </div>
+        <p class="help">VTube Studioやnizima LIVEで口パクさせる場合は、ここで再生先に「CABLE Input」を選び、表示アプリのリップシンク入力に「CABLE Output」を選びます。仮想ケーブルの音を聴く場合はモニターを一箇所にしてください。</p>
+      </div>
+    </details>
+    <details>
+      <summary>バックグラウンドとショートカット</summary>
+      <div class="settings-content">
+        <label class="field-title" for="compact-position">会話パネルの位置</label>
+        <select id="compact-position">
+          <option value="center">下中央</option>
+          <option value="right">右下</option>
+          <option value="left">左下</option>
+        </select>
+        <label class="field-title" for="shortcut-keys">会話のショートカット</label>
+        <div class="setting-row">
+          <input id="shortcut-keys" type="text" maxlength="30" autocomplete="off" spellcheck="false" aria-describedby="shortcut-help" placeholder="Alt+V">
+          <button id="save-shortcut" type="button" class="secondary">登録</button>
+          <button id="clear-shortcut" type="button" class="text-button">無効にする</button>
+        </div>
+        <p id="shortcut-help" class="help" role="status">Alt+Vのように入力するか、この欄でキーを押して登録します。</p>
+        <p class="help">最小化すると通知領域に移動します。会話中は画面下のパネルでも状態を確認して停止できます。</p>
+      </div>
+    </details>
+    <details id="desktop-settings" class="desktop-settings" hidden>
+      <summary>デスクトップ透過表示</summary>
+      <div class="settings-content">
+        <p class="help">表示用アプリでレンを読み込み、Spout2の送信とHUDの受信を設定してから、使うアプリを選びます。</p>
+        <div class="desktop-apps">
+          <div><p>モデル表示（VTube Studio／nizima LIVE）</p><output id="desktop-renderer"></output><button type="button" class="secondary" data-choose="renderer">選ぶ</button><button type="button" class="text-button" data-clear="renderer">解除</button></div>
+          <div><p>OBS Studio（経由する場合）</p><output id="desktop-obs"></output><button type="button" class="secondary" data-choose="obs">選ぶ</button><button type="button" class="text-button" data-clear="obs">解除</button></div>
+          <div><p>Spout2OverlayHUD</p><output id="desktop-overlay"></output><button type="button" class="secondary" data-choose="overlay">選ぶ</button><button type="button" class="text-button" data-clear="overlay">解除</button></div>
+        </div>
+        <label class="desktop-option"><input type="checkbox" id="desktop-auto" disabled> 会話アプリと一緒に透過表示を起動する</label>
+        <label class="desktop-option"><input type="checkbox" id="desktop-login" disabled> Windowsへのサインイン時に会話アプリを起動する</label>
+        <button type="button" id="desktop-open" class="secondary" disabled>表示用アプリを今すぐ起動</button>
+        <p class="help" id="desktop-status" role="status"></p>
+      </div>
+    </details>
+  </main>
+</body>
+</html>

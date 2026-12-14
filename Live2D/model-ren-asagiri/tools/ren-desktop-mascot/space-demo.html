@@ -1,0 +1,169 @@
+<section id="ren-mascot-demo">
+  <div class="ren-demo-layout">
+    <div class="ren-demo-input">
+      <label for="ren-demo-text">チャットの返答</label>
+      <textarea id="ren-demo-text" class="form-control" rows="4" maxlength="1200">こんにちは、朝霧レンです。今日の予定をまとめます。</textarea>
+      <div class="ren-demo-actions">
+        <button type="button" class="btn btn-primary" id="ren-demo-play">再生</button>
+        <button type="button" class="btn" id="ren-demo-stop" disabled>停止</button>
+        <button type="button" class="btn" id="ren-demo-example">例文</button>
+      </div>
+      <p class="text-small" id="ren-demo-status" aria-live="polite">動きのプレビュー</p>
+    </div>
+    <div class="card ren-demo-motion">
+      <div class="ren-demo-angle">
+        <label for="ren-demo-tilt">頭の傾き</label>
+        <output for="ren-demo-tilt" id="ren-demo-angle" class="tabular-nums">0°</output>
+        <input type="range" class="form-range" id="ren-demo-tilt" min="-12" max="12" value="0" step="1">
+      </div>
+      <div class="ren-demo-gauge">
+        <label for="ren-demo-mouth">口の開き</label>
+        <progress class="progress" id="ren-demo-mouth" max="1" value="0"></progress>
+      </div>
+      <div class="ren-demo-gauge">
+        <label for="ren-demo-hair">髪揺れ</label>
+        <progress class="progress" id="ren-demo-hair" max="1" value="0"></progress>
+      </div>
+    </div>
+  </div>
+</section>
+<style>
+  #ren-mascot-demo .ren-demo-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+    align-items: start;
+    gap: calc(var(--font-size-base) * 1.5);
+  }
+  #ren-mascot-demo .ren-demo-input, #ren-mascot-demo .ren-demo-motion {
+    display: grid;
+    min-width: 0;
+    gap: calc(var(--font-size-base) * 0.75);
+  }
+  #ren-mascot-demo .ren-demo-actions { display: flex; flex-wrap: wrap; gap: calc(var(--font-size-base) * 0.5); }
+  #ren-mascot-demo .ren-demo-angle { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 0.5em; }
+  #ren-mascot-demo .ren-demo-angle input { grid-column: 1 / -1; }
+  #ren-mascot-demo .ren-demo-gauge { display: grid; gap: 0.3em; }
+  #ren-mascot-demo progress { width: 100%; }
+  #ren-demo-angle { color: var(--muted-foreground); }
+  @media (max-width: 520px) {
+    #ren-mascot-demo .ren-demo-layout { grid-template-columns: minmax(0, 1fr); }
+  }
+</style>
+<script>
+(() => {
+  const root = document.getElementById('ren-mascot-demo');
+  const field = (name) => root.querySelector('#ren-demo-' + name);
+  const text = field('text');
+  const play = field('play');
+  const stop = field('stop');
+  const tilt = field('tilt');
+  const angleOutput = field('angle');
+  const mouth = field('mouth');
+  const hair = field('hair');
+  const status = field('status');
+  const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let sequence = [];
+  let cursor = 0;
+  let started = null;
+  let time = 0;
+  let previous = null;
+  let scheduled = false;
+  let angle = 0;
+  let opening = 0;
+  let swing = 0;
+  let velocity = 0;
+
+  const smooth = (current, target, dt, response) =>
+    current + (target - current) * (1 - Math.exp(-dt / response));
+
+  function controls() {
+    play.disabled = started !== null || !text.value.trim();
+    stop.disabled = started === null && Number(tilt.value) === 0;
+  }
+
+  function schedule() {
+    if (scheduled) return;
+    scheduled = true;
+    requestAnimationFrame(frame);
+  }
+
+  function end(message) {
+    started = null;
+    status.textContent = message;
+    controls();
+  }
+
+  function frame(now) {
+    scheduled = false;
+    const dt = previous === null ? 1 / 60 : Math.min(0.03, (now - previous) / 1000);
+    previous = now;
+    const isPlaying = started !== null;
+    let target = 0;
+    let speechAngle = 0;
+    if (isPlaying) {
+      time = now - started;
+      while (cursor < sequence.length && time >= sequence[cursor].end) cursor++;
+      const syllable = sequence[cursor];
+      if (syllable) {
+        const wave = Math.sin(Math.PI * (time - syllable.from) / (syllable.end - syllable.from));
+        target = syllable.level * wave;
+        speechAngle = 3.4 * Math.sin(time * 0.0024);
+      } else {
+        end('再生が終わりました');
+      }
+    }
+    const newAngle = smooth(angle, Number(tilt.value) + speechAngle, dt, 0.14);
+    const movement = newAngle - angle;
+    angle = newAngle;
+    opening = smooth(opening, target, dt, target > opening ? 0.032 : 0.075);
+    velocity += (-66 * swing - 9 * velocity) * dt - movement * 2;
+    swing += velocity * dt;
+    angleOutput.value = Math.round(angle) + '°';
+    mouth.value = opening < 0.008 ? 0 : opening;
+    hair.value = Math.min(1, Math.abs(swing) / 2.2);
+    if (started !== null || Math.abs(Number(tilt.value) - angle) > 0.06 ||
+      opening > 0.009 || Math.abs(swing) > 0.015 || Math.abs(velocity) > 0.05) {
+      schedule();
+    } else {
+      previous = null;
+      hair.value = 0;
+    }
+  }
+
+  play.addEventListener('click', () => {
+    let duration = 0;
+    sequence = Array.from(text.value.trim()).map((character, index) => {
+      const pause = /[\s。、！？、,.!?]/.test(character);
+      const from = duration;
+      duration += pause ? 235 : 114;
+      return { from, end: duration, level: pause ? 0 : 0.37 + 0.33 * Math.abs(Math.sin(index * 1.17)) };
+    });
+    cursor = 0;
+    started = performance.now();
+    status.textContent = '模擬再生中';
+    controls();
+    schedule();
+  });
+  stop.addEventListener('click', () => {
+    tilt.value = '0';
+    end('停止しました');
+    schedule();
+  });
+  field('example').addEventListener('click', () => {
+    text.value = 'こんにちは、朝霧レンです。今日の予定をまとめます。';
+    controls();
+    text.focus();
+  });
+  text.addEventListener('input', controls);
+  tilt.addEventListener('input', () => {
+    controls();
+    if (reducedMotion && started === null) {
+      angle = Number(tilt.value);
+      angleOutput.value = angle + '°';
+      return;
+    }
+    schedule();
+  });
+  controls();
+})();
+</script>

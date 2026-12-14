@@ -1,0 +1,19 @@
+{
+  "name": "ren-desktop-mascot",
+  "version": "0.8.1",
+  "private": true,
+  "description": "Windows Live2D mascot for reading chat replies",
+  "main": "main.cjs",
+  "scripts": {
+    "build": "node build.mjs",
+    "package:conversation": "node pack-conversation.mjs",
+    "start": "electron .",
+    "test": "node --test test/audio.test.cjs test/conversation.test.cjs test/conversation-history.test.cjs",
+    "test:windows": "electron test/windows-smoke.cjs",
+    "test:conversation": "electron test/conversation-smoke.cjs"
+  },
+  "devDependencies": {
+    "electron": "45.6.0",
+    "esbuild": "0.25.12"
+  }
+}

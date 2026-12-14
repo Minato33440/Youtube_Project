@@ -1,0 +1,57 @@
+:root {
+  color-scheme: dark;
+  font-family: "Segoe UI", "Yu Gothic UI", sans-serif;
+  color: #f4f7fc;
+}
+
+* { box-sizing: border-box; }
+body { margin: 0; padding: 2px; }
+main {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 5px;
+  height: 48px;
+  padding: 4px 5px;
+  background: #141f33;
+  border: 1px solid #4b607c;
+  border-radius: 12px;
+}
+.signal { width: 10px; height: 10px; background: #9cacbf; border-radius: 50%; }
+[data-phase="listening"] .signal { background: #53e0be; box-shadow: 0 0 0 3px #20474f; }
+[data-phase="waiting"] .signal { background: #edc780; }
+[data-phase="playing"] .signal { background: #85baff; }
+[data-phase="error"] .signal { background: #ffa1a4; }
+.readout { display: grid; gap: 1px; }
+.name { font-size: 11px; color: #c2d1e2; }
+strong { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 13px; }
+button {
+  height: 36px;
+  border: 1px solid transparent;
+  border-radius: 7px;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  font-size: 14px;
+  line-height: 1.15;
+  cursor: pointer;
+}
+button:hover { background: #3b5376; }
+button:focus-visible { outline: 2px solid #81e0d2; outline-offset: 1px; }
+#open {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: center;
+  gap: 9px;
+  padding: 0 6px;
+  text-align: left;
+}
+#stop { min-width: 56px; padding: 0 9px; border-color: #536781; background: #253651; color: #ffd3d4; }
+#stop:hover { background: #3b5376; }
+main[data-phase="searching"] { grid-template-columns: minmax(0,1fr) auto auto; }
+[data-phase="searching"] .signal { background: #ffd46c; animation: pulse 1.6s ease-in-out infinite alternate; }
+[data-phase="searching"] strong { font-size: 11px; }
+#cancel-search { background: #533d16; border-color: #eac273; color: #ffe3a2; font-weight: 600; }
+#cancel-search:hover { background: #725321; }
+@keyframes pulse { to { opacity: .55; box-shadow: 0 0 0 3px #806328; } }
+@media (prefers-reduced-motion: reduce) { [data-phase="searching"] .signal { animation: none; } }

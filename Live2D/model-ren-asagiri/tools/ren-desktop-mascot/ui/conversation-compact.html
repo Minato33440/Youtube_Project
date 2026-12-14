@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'">
+  <title>朝霧レン 会話状態</title>
+  <link rel="stylesheet" href="conversation-compact.css">
+  <script defer src="conversation-compact.js"></script>
+</head>
+<body>
+  <main data-phase="idle">
+    <button id="open" type="button" title="会話アプリを開く" aria-label="会話アプリを開く" aria-describedby="phase">
+      <span class="signal" aria-hidden="true"></span>
+      <span class="readout"><span class="name">朝霧レン</span><strong id="phase">準備中</strong></span>
+    </button>
+    <button id="cancel-search" type="button" hidden aria-label="履歴検索だけをキャンセル" title="検索をキャンセル">検索中 ×</button>
+    <button id="stop" type="button">停止</button>
+  </main>
+</body>
+</html>

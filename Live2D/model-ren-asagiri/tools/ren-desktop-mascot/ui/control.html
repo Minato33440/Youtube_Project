@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'">
+  <title>朝霧レン 読み上げ</title>
+  <link rel="stylesheet" href="control.css">
+  <script defer src="dist/control.js"></script>
+</head>
+<body>
+  <main>
+    <header>
+      <div>
+        <h1>朝霧レン</h1>
+        <p id="model">モデルを読み込み中</p>
+      </div>
+      <button type="button" id="choose">モデルを開く</button>
+    </header>
+    <fieldset class="inputs">
+      <legend class="section-title">口パクの入力</legend>
+      <div class="input-options">
+        <label><input type="radio" name="source" value="chat" checked><span>チャット読み上げ</span></label>
+        <label><input type="radio" name="source" value="mic"><span>マイク</span></label>
+        <label><input type="radio" name="source" value="file"><span>音声ファイル</span></label>
+      </div>
+    </fieldset>
+    <div id="source-chat" class="source">
+      <textarea id="reply" aria-label="読み上げる文章" maxlength="1200" placeholder="ChatGPTの返答を貼り付けてください"></textarea>
+      <label class="source-row">
+        <span>読み上げ音声</span>
+        <select id="voice">
+          <option value="aivis">AivisSpeech · にせ（音高＋0.08）</option>
+          <option value="windows">Windowsの日本語音声</option>
+        </select>
+      </label>
+    </div>
+    <div id="source-mic" class="source" hidden>
+      <label class="source-row">
+        <span>入力デバイス</span>
+        <select id="mic-device"><option value="">既定のマイク</option></select>
+      </label>
+    </div>
+    <div id="source-file" class="source" hidden>
+      <div class="source-row">
+        <span id="filename">WAV、MP3、OGG、FLAC</span>
+        <button type="button" id="choose-audio">ファイルを選ぶ</button>
+      </div>
+    </div>
+    <div class="actions">
+      <button class="primary" type="button" id="speak" disabled>読み上げ</button>
+      <button type="button" id="stop" disabled>停止</button>
+      <button class="plain" type="button" id="sample">例文</button>
+    </div>
+    <p id="status" role="status">モデルの読み込みを待っています</p>
+    <p id="notice" role="status" hidden></p>
+    <p id="error" role="alert" hidden></p>
+    <details class="adjustments">
+      <summary>口パク調整</summary>
+      <div class="adjustment-grid">
+        <label>口パク感度 <output id="gain-value" for="gain"></output>
+          <input id="gain" data-setting="gain" type="range" min="1" max="24" step="0.5"></label>
+        <label>ノイズフロア <output id="floor-value" for="floor"></output>
+          <input id="floor" data-setting="floor" type="range" min="-65" max="-20" step="1"></label>
+        <label>開く時間 <output id="attack-value" for="attack"></output>
+          <input id="attack" data-setting="attack" type="range" min="15" max="150" step="1"></label>
+        <label>閉じる時間 <output id="release-value" for="release"></output>
+          <input id="release" data-setting="release" type="range" min="30" max="260" step="1"></label>
+      </div>
+      <button class="plain" type="button" id="reset">この入力の設定を初期値に戻す</button>
+    </details>
+    <section class="motion" aria-label="動きの確認">
+      <div class="angle">
+        <label for="tilt">頭の傾き</label>
+        <output id="angle" for="tilt">0°</output>
+        <input id="tilt" type="range" min="-12" max="12" value="0" step="1" disabled>
+      </div>
+      <div class="meters">
+        <label>入力レベル <meter id="level" min="-65" max="0" value="-65"></meter></label>
+        <label>口の開き <meter id="mouth" min="0" max="1" value="0"></meter></label>
+        <label>髪揺れ <meter id="hair" min="0" max="1" value="0"></meter></label>
+      </div>
+    </section>
+    <footer>
+      <label><input id="pin" type="checkbox" checked> 前面に表示</label>
+      <label><input id="click-through" type="checkbox"> クリックを透過</label>
+    </footer>
+  </main>
+</body>
+</html>
