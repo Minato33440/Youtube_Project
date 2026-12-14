@@ -265,3 +265,6 @@ logs/
 /Live2D/ASSET_CATALOG.md
 /Live2D/model-ren-asagiri/model/base_motion/Ren_base.cmo3
 /Live2D/model-ren-asagiri/model/base_motion/Ren_base[1-4].cmo3
+/Live2D/model-ren-asagiri/.cache/
+/Live2D/model-ren-asagiri/Production/Ren_AI_Avatar_Conversation_Windows_x64_v*/
+/Live2D/model-ren-asagiri/Production/Spout2OverlayHUD.exe
